@@ -1,0 +1,33 @@
+{
+  "name": "@pipeworx/mcp-google-vision",
+  "version": "0.1.0",
+  "description": "Reverse image search through Google Cloud Vision Web Detection. Bring your own Google API key.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./tools.json": "./tools.json",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "mcp-google-vision": "bin/cli.js"
+  },
+  "files": ["bin/", "lib/", "tools.json", "server.json"],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "pipeworx", "google-vision"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pipeworx-io/mcp-google-vision.git"
+  },
+  "mcpName": "io.github.pipeworx-io/google-vision",
+  "pipeworx": {
+    "mode": "gateway",
+    "slug": "google-vision",
+    "gatewaySlug": "google-vision",
+    "sourceHash": "v1-33e5985613f6c681917d59c51827d46b3c94be3e518bf7d294b1f240bc407e61",
+    "sourceCommit": "9c1967553742484d141b1aa8654d86ae01011855"
+  }
+}

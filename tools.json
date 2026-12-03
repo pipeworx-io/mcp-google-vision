@@ -1,0 +1,265 @@
+[
+  {
+    "name": "vision_reverse_image",
+    "description": "Reverse image search through Google Cloud Vision Web Detection. Send a public image URL or base64 image bytes; returns pagesWithMatchingImages first (rank, page url, pageTitle and that page's fullMatchingImages and partialMatchingImages), then Google's fullMatchingImages, partialMatchingImages, visuallySimilarImages, webEntities and bestGuessLabels. Answers where an image appears online, which pages host copies or crops of it, and what Google thinks it shows. Uses the caller's own Google Cloud API key (Cloud Vision API enabled) passed as _apiKey.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "image_url": {
+          "type": "string",
+          "description": "Publicly reachable http(s) image URL. Give exactly one of image_url or bytes."
+        },
+        "bytes": {
+          "type": "string",
+          "description": "Base64-encoded image bytes, optionally with a data:image/...;base64, prefix. Give exactly one of bytes or image_url."
+        },
+        "max_results": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 50,
+          "description": "Maximum pages to return in pagesWithMatchingImages (default 10, maximum 50)."
+        },
+        "_apiKey": {
+          "type": "string",
+          "description": "Your Google Cloud API key with the Cloud Vision API enabled (create one at https://console.cloud.google.com/apis/credentials). Required: bring your own key."
+        }
+      },
+      "required": [
+        "_apiKey"
+      ]
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "found": {
+          "type": "boolean",
+          "description": "True when Google returned at least one page with a matching image."
+        },
+        "input_type": {
+          "type": "string",
+          "description": "image_url or bytes."
+        },
+        "pagesWithMatchingImages": {
+          "type": "array",
+          "description": "Pages that contain the image, in Google's order.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "rank": {
+                "type": "number",
+                "description": "Position in Google's list, from 1."
+              },
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Page URL."
+              },
+              "pageTitle": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Page title as Google returns it (may contain HTML markup)."
+              },
+              "score": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Google page score, when supplied."
+              },
+              "fullMatchingImages": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "description": "Image URL as Google returns it."
+                    },
+                    "score": {
+                      "type": "number",
+                      "description": "Google match score, when Google supplies one."
+                    }
+                  },
+                  "required": [
+                    "url"
+                  ]
+                },
+                "description": "Exact copies of the image on this page."
+              },
+              "partialMatchingImages": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "description": "Image URL as Google returns it."
+                    },
+                    "score": {
+                      "type": "number",
+                      "description": "Google match score, when Google supplies one."
+                    }
+                  },
+                  "required": [
+                    "url"
+                  ]
+                },
+                "description": "Crops or partial matches on this page."
+              }
+            },
+            "required": [
+              "rank",
+              "url",
+              "pageTitle",
+              "fullMatchingImages",
+              "partialMatchingImages"
+            ]
+          }
+        },
+        "fullMatchingImages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "description": "Image URL as Google returns it."
+              },
+              "score": {
+                "type": "number",
+                "description": "Google match score, when Google supplies one."
+              }
+            },
+            "required": [
+              "url"
+            ]
+          },
+          "description": "Exact copies of the image anywhere on the web."
+        },
+        "partialMatchingImages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "description": "Image URL as Google returns it."
+              },
+              "score": {
+                "type": "number",
+                "description": "Google match score, when Google supplies one."
+              }
+            },
+            "required": [
+              "url"
+            ]
+          },
+          "description": "Crops or partial matches anywhere on the web."
+        },
+        "visuallySimilarImages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "description": "Image URL as Google returns it."
+              },
+              "score": {
+                "type": "number",
+                "description": "Google match score, when Google supplies one."
+              }
+            },
+            "required": [
+              "url"
+            ]
+          },
+          "description": "Visually similar images."
+        },
+        "webEntities": {
+          "type": "array",
+          "description": "Entities Google associates with the image.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "entityId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "score": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "entityId",
+              "score",
+              "description"
+            ]
+          }
+        },
+        "bestGuessLabels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "languageCode": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "label",
+              "languageCode"
+            ]
+          }
+        },
+        "fields_unavailable": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Google fields that came back empty for this image."
+        },
+        "reason": {
+          "type": "string",
+          "description": "no_matches when Google found no page."
+        },
+        "hint": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "found",
+        "input_type",
+        "pagesWithMatchingImages",
+        "fullMatchingImages",
+        "partialMatchingImages",
+        "visuallySimilarImages",
+        "webEntities"
+      ]
+    }
+  }
+]
